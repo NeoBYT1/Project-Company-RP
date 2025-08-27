@@ -1,0 +1,142 @@
+<footer class="border-t border-white/10 bg-gradient-to-b from-background to-muted/20 py-12 mt-16">
+  <div class="container space-y-6 flex flex-col">
+
+    <!-- Seção Principal -->
+    <div class="grid gap-8 md:grid-cols-[2fr_3fr]">
+
+      <!-- Informações da Empresa -->
+      <div class="space-y-4 pr-8">
+        
+        <!-- Logo e Descrição -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <img src="<%= store.theme.logo %>" class="w-12 h-12 rounded-lg object-cover shadow-md border border-border" alt="<%= store.settings.title %>">
+          </div>
+          <div class="space-y-2">
+            <p class="text-sm text-muted-foreground leading-relaxed"><%= store.settings.description %></p>
+            <% if (store.settings.contactInfo.corporation) { %>
+            <div class="bg-muted/50 rounded-lg p-2.5 border border-border">
+              <div class="text-sm text-muted-foreground">
+                <strong class="text-foreground">CNPJ:</strong> <%= store.settings.contactInfo.corporation.cnpj %>
+              </div>
+              <div class="text-sm text-muted-foreground">
+                <strong class="text-foreground">Razão Social:</strong> <%= store.settings.contactInfo.corporation.name %>
+              </div>
+            </div>
+            <% } %>
+            <% if (store.settings.contactInfo.email) { %>
+            <div class="flex items-center gap-2 text-sm">
+              <span class="text-primary">📧</span>
+              <span class="text-muted-foreground">Contato:</span>
+              <a href="mailto:<%= store.settings.contactInfo.email %>" class="text-primary hover:underline font-medium">
+                <%= store.settings.contactInfo.email %>
+              </a>
+            </div>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- Redes Sociais -->
+        <div class="space-y-2">
+          <h4 class="font-medium text-foreground">Siga-nos</h4>
+          <div class="flex items-center gap-2">
+            <% Object.keys(store.settings.contactInfo.socialMedia).forEach(social => { %>
+            <a class="flex items-center justify-center w-9 h-9 rounded-full bg-muted/50 border border-border hover:bg-primary hover:text-primary-foreground transition-all duration-200 hover:scale-110" 
+               target="_blank" 
+               href="<%= store.settings.contactInfo.socialMedia[social] %>"
+               title="<%= social.charAt(0).toUpperCase() + social.slice(1) %>">
+              <i class="fa-brands fa-<%= social %> text-sm"></i>
+            </a>
+            <% }) %>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Navegação -->
+      <nav class="grid grid-cols-2 sm:grid-cols-3 gap-6 w-full">
+
+        <div class="space-y-3">
+          <h2 class="font-semibold text-foreground border-b border-primary/20 pb-1.5">Navegação</h2>
+          <ul class="space-y-2">
+            <li>
+              <a class="text-sm text-muted-foreground hover:text-primary hover:translate-x-1 transition-all duration-200 flex items-center gap-2 group" href="#">
+                <span class="w-1 h-1 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                Avaliações
+              </a>
+            </li>
+            <li>
+            </li>
+            <li>
+              <a class="text-sm text-muted-foreground hover:text-primary hover:translate-x-1 transition-all duration-200 flex items-center gap-2 group" href="/checkout">
+                <span class="w-1 h-1 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                Carrinho
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h2 class="font-semibold text-foreground border-b border-primary/20 pb-1.5">Empresa</h2>
+          <ul class="space-y-2">
+            <li>
+              <a class="text-sm text-muted-foreground hover:text-primary hover:translate-x-1 transition-all duration-200 flex items-center gap-2 group" href="/terms">
+                <span class="w-1 h-1 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                Termos e Serviços
+              </a>
+            </li>
+            <li>
+              <a class="text-sm text-muted-foreground hover:text-primary hover:translate-x-1 transition-all duration-200 flex items-center gap-2 group" href="/terms">
+                <span class="w-1 h-1 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                Política de Privacidade
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h2 class="font-semibold text-foreground border-b border-primary/20 pb-1.5">Conta</h2>
+          <ul class="space-y-2">
+            <li>
+              <a class="text-sm text-muted-foreground hover:text-primary hover:translate-x-1 transition-all duration-200 flex items-center gap-2 group" href="/account">
+                <span class="w-1 h-1 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                Minha Conta
+              </a>
+            </li>
+            <li>
+              <a class="text-sm text-muted-foreground hover:text-primary hover:translate-x-1 transition-all duration-200 flex items-center gap-2 group" href="/orders">
+                <span class="w-1 h-1 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                Minhas Compras
+              </a>
+            </li>
+            <li>
+              <a class="text-sm text-muted-foreground hover:text-primary hover:translate-x-1 transition-all duration-200 flex items-center gap-2 group" href="<%= store.settings.contactInfo.socialMedia.discord %>">
+                <span class="w-1 h-1 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                Suporte
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </nav>
+
+    </div>
+
+    <!-- Separador -->
+    <div data-orientation="horizontal" role="none" class="shrink-0 bg-gradient-to-r from-transparent via-border to-transparent h-[1px] w-full"></div>
+
+    <!-- Footer Bottom -->
+    <div class="flex flex-col md:flex-row items-center justify-between gap-1">
+      
+      <!-- Copyright -->
+      <div class="w-full flex justify-center text-sm text-muted-foreground text-center">
+        <div>
+          <span>© 2025 </span>
+          <span class="font-medium text-foreground"><%= store.settings.title %></span>
+          <span> - Todos os direitos reservados</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</footer>

@@ -1,0 +1,40 @@
+<a class="group border-2 hover:border-primary hover:scale-[103%] transition-all rounded-md overflow-hidden flex flex-col h-full" href="/products/<%= product.info.slug %>">
+  <div class="relative">
+    <% if (!product.inventory.hasStock) { %>
+    <div class="absolute w-full h-full bg-black/70 size-full flex items-center justify-center font-semibold">
+      <i data-lucide="circle-x" class="size-5 mr-3"></i>
+      Esgotado
+    </div>
+    <% } %>
+    <img alt="<% product.info.title %>" width="400" height="200" class="w-full aspect-video object-cover" src="<%= product.info.mainImage %>" />
+  </div>
+  <div class="p-3 border-t-2 flex flex-col h-full">
+    <h4 class="text-xs md:text-[0.9rem] font-medium line-clamp-2"><%= product.info.title %></h4>
+    <div class="my-2.5 flex items-center justify-between gap-3">
+      <div>
+        <% if (product.type === "DEFAULT" && product.pricing.discount !== null) { %>
+        <div>
+          <del class="text-muted-foreground text-xs md:text-sm"><%= formatPrice(product.pricing.oldPrice) %></del>
+          <span class="inline-flex item-center border font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary shadow hover:bg-primary/80 py-0 !bg-primary/10 text-primary rounded-sm px-1 text-[0.6rem] md:text-xs md:px-2">
+            <i data-lucide="trending-down" class="size-4 mr-1"></i>
+            <%= product.pricing.discount %>%
+          </span>
+        </div>
+        <% } %>
+        <span class="flex items-center gap-0.5 font-semibold">
+          <%= product.type === "DEFAULT" ? formatPrice(product.pricing.price) : `${formatPrice(product.pricing.from)}+` %>
+        </span>
+        <p class="text-xs md:text-sm text-muted-foreground">Á vista no Pix</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="size-7 sm:size-8 bg-[#32bcad26] border border-[#32bcad4d] rounded-sm p-1">
+          <img src="https://cdn.mginex.com/static/images/payment-methods/pix.svg" alt="PIX" />
+        </div>
+      </div>
+    </div>
+    <button class="inline-flex items-center gap-2 justify-center whitespace-nowrap rounded-md font-semibold transition-[background-color,color,transform,border-color] duration-150 ease-out-quad focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/80 w-full mt-auto text-xs md:text-sm px-0 h-8 md:h-10" type="button">
+      <i data-lucide="shopping-cart" class="mr-2 size-5"></i>
+      Comprar agora
+    </button>
+  </div>
+</a>

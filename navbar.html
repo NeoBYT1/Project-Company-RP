@@ -1,0 +1,41 @@
+<header class="sticky top-0 backdrop-blur-md z-20 py-6 border-b bg-background/80">
+  <div class="container">
+    <nav class="flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2">
+        <img src="<%= store.theme.logo %>" class="w-11 h-11 rounded-md object-cover" alt="<%= store.settings.description %>" />
+        <div class="flex items-center gap-1 font-semibold tracking-tighter overflow-hidden">
+          <span class="line-clamp-1"><%= store.settings.title %></span>
+          <div class="flex items-center justify-center relative">
+            <i data-lucide="badge" class="fill-blue-500 text-blue-500 size-5"></i>
+            <i data-lucide="check" class="absolute size-3.5 text-white"></i>
+          </div>
+        </div>
+      </a>
+      <div class="relative hidden lg:block" id="search-popover">
+        <div class="relative flex items-center w-[430px]">
+          <input placeholder="Procure pelo nome do produto" class="flex w-full border-2 border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-primary disabled:cursor-not-allowed disabled:opacity-50 pl-12 h-11 rounded-full" id="search" />
+          <i data-lucide="search" class="absolute left-4 size-5 text-muted-foreground"></i>
+        </div>
+        <%- include("@components/search.html") %>
+      </div>
+      <ul class="flex items-center gap-5">
+        <li>
+          <button id="cart-button" onclick="openCart()" type="button" class="relative inline-flex items-center gap-2 justify-center whitespace-nowrap rounded-md font-semibold transition-[background-color,color,transform,border-color] duration-150 ease-out-quad focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-white/10 hover:border-transparent hover:bg-white/10 hover:text-secondary-foreground h-10 px-3 text-[0.9rem] active:scale-[0.975] relative">
+            <i data-lucide="shopping-cart" class="mr-2 size-5"></i>
+            Carrinho
+          </button>
+        </li>
+        <li>
+          <% if (!user) { %>
+          <a href="/login" class="relative inline-flex items-center gap-2 justify-center whitespace-nowrap rounded-md font-semibold transition-[background-color,color,transform,border-color] duration-150 ease-out-quad focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-transparent bg-primary text-primary-foreground hover:border-transparent hover:bg-primary/70 h-10 px-3 text-[0.9rem] active:scale-[0.975] relative">
+            <i data-lucide="log-in" class="mr-2 size-5"></i>
+            Fazer login
+          </a>
+          <% } else { %>
+          <%- include("@components/profile-menu.html") %>
+          <% } %>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

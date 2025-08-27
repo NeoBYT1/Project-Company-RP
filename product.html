@@ -1,0 +1,211 @@
+<% layout('@layouts/layout.html', { page_title: product.info.title, scripts: ["/scripts/product.js"] }) %>
+
+<style>
+html {
+  scroll-behavior: smooth;
+}
+
+.trust-badge {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+/* Animação de pulso personalizada para Discord */
+@keyframes discord-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(139, 69, 255, 0.3);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(139, 69, 255, 0);
+  }
+}
+
+.discord-pulse {
+  animation: discord-pulse 2s infinite;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .fixed.right-6 {
+    right: 1rem;
+  }
+}
+
+/* Estilo para as estrelas SVG roxas */
+.star-svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #8b45ff;
+  fill: #8b45ff;
+}
+
+.star-svg-small {
+  width: 1rem;
+  height: 1rem;
+  color: #8b45ff;
+  fill: #8b45ff;
+}
+</style>
+
+<!-- Botão Flutuante do Discord -->
+<div class="fixed right-6 bottom-1 -translate-y-1/2 z-50">
+  <a href="https://discord.gg/aMCtG35Wkv" 
+     target="_blank"
+     class="group flex items-center justify-center w-14 h-14 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 discord-pulse border border-primary/20">
+    
+    <!-- Ícone do Discord -->
+    <svg class="w-7 h-7 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028a14.09 14.09 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10.2 10.2 0 0 0 .372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.946 2.418-2.157 2.418z"/>
+    </svg>
+    
+    <!-- Tooltip -->
+    <div class="absolute right-16 top-1/2 -translate-y-1/2 bg-background border border-border text-foreground text-sm px-3 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none shadow-lg">
+      Entre no nosso Discord
+      <div class="absolute left-full top-1/2 -translate-y-1/2 border-4 border-transparent border-l-background"></div>
+    </div>
+    
+  </a>
+</div>
+
+<div class="container space-y-3 py-12 product-summary" data-product-id="<%= product.id %>" data-category-id="<%= product.category?.id %>">
+  <div class="flex flex-col lg:flex-row gap-3">
+    <div class="space-y-4 flex-1">
+      <div class="flex flex-col items-start md:flex-row gap-6">
+        <div class="w-full w-full md:w-1/2 rounded-xl border bg-card p-4 space-y-3" id="product-preview">
+          <img src="<%= product.info.mainImage  %>" class="rounded-lg object-cover aspect-[16/10] pointer-events-none select-none w-full" />
+          <div class="flex flex-wrap gap-2">
+            <% if (product.info.images.length > 1) { %>
+            <% product.info.images.forEach((image, index) => { %>
+            <div class="border-2 rounded-md overflow-hidden data-[state=active]:border-primary cursor-pointer product-image" data-state="<%= index === 0 && "active" %>">
+              <img src="<%= image %>" class="w-16 h-16 object-cover" alt="<%= product.info.title %>" />
+            </div>
+            <% }) %>
+            <% } %>
+          </div>
+        </div>
+        <div class="rounded-xl border bg-card text-card-foreground shadow flex flex-col items-start flex-1 space-y-0.5 p-4 w-full">
+          <h2 class="text-xl font-semibold"><%= product.info.title %></h2>
+          <div class="flex flex-wrap gap-3">
+            <% if (product.sales !== null) { %>
+            <div class="inline-flex items-center border px-2.5 py-0.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80 rounded-[4px]">
+              <%= product.sales %> vendas
+            </div>
+            <% } %>
+
+          </div>
+          <div>
+            <% if (product.type === "DEFAULT" && product.pricing.discount !== null) { %>
+            <div class="flex items-center gap-1">
+              <del class="text-muted-foreground"><%= formatPrice(product.pricing.oldPrice) %></del>
+              <div class="inline-flex items-center border text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary shadow hover:bg-primary/80 py-0 px-2 rounded-[4px] !bg-primary/10 text-primary">
+                <i data-lucide="trending-down" class="mr-1 size-4"></i>
+                <%= product.pricing.discount %>%
+              </div>
+            </div>
+            <% } %>
+            <span class="text-2xl font-bold" id="product-pricing">
+              <% if (product.type === "DEFAULT") { %>
+              <%= formatPrice(product.pricing.price) %>
+              <% } %>
+            </span>
+            <div class="text-sm text-muted-foreground">Á vista no Pix</div>
+          </div>
+          <% if (product.type === "VARIANT") { %>
+          <div class="space-y-3 max-h-60 overflow-y-auto w-full" id="variants-list">
+            <% product.variants.forEach(variant => { %>
+            <div id="variant" data-variant-id="<%= variant.id %>" data-variant-price="<%= variant.price %>" class="<%= !variant.inventory.hasStock && "pointer-events-none opacity-70" %> rounded-xl border bg-card text-card-foreground shadow p-4 data-[state=active]:border-primary group flex gap-3 cursor-pointer hover:bg-secondary">
+              <div class="w-6 h-6 rounded-full bg-secondary border-2 ring-primary flex">
+                <span class="w-3 h-3 bg-primary m-auto rounded-full opacity-0 group-data-[state=active]:opacity-100 transition-opacity"></span>
+              </div>
+              <div>
+                <h4 class="text-sm break-all"><%= variant.title %></h4>
+                <span class="text-xs flex items-center gap-1.5 <%= variant.inventory.hasStock ? "text-green-500" : "text-red-500" %>">
+                  (<%= variant.inventory.stock === null ? "Estoque ilimitado" : variant.inventory.stock === 0 ? "Estoque esgotado" : `${variant.inventory.stock} em estoque` %>)
+                </span>
+              </div>
+              <span class="ml-auto my-auto text-sm font-semibold"><%= formatPrice(variant.price) %></span>
+            </div>
+            <% }) %>
+          </div>
+          <% } %>
+          <%- include("@components/dialog.html", {id: product.id, title: product.info.title, content: include("@components/custom-fields.html")}) %>
+          <div class="rounded-xl border bg-card text-card-foreground shadow p-3 w-full flex flex-col space-y-3 text-center">
+            <% if (product.type === "DEFAULT") { %>
+            <div>
+              (<%= product.inventory.stock === null ? "Estoque ilimitado" : product.inventory.stock === 0 ? "Estoque esgotado" : `${product.inventory.stock} em estoque` %>)
+            </div>
+            <% } %>
+            <button onclick="handleAddProduct(true)" <%= product.type === "VARIANT" || (product.type === "DEFAULT" && !product.inventory.hasStock) ? "disabled" : "" %> class="inline-flex items-center gap-2 justify-center whitespace-nowrap rounded-md font-semibold transition-[background-color,color,transform,border-color] duration-150 ease-out-quad focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/80 h-10 px-5 text-[0.9rem] active:scale-95 w-full" >
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+</svg>
+Comprar agora
+            </button>
+            <button onclick="handleAddProduct()" <%= product.type === "VARIANT" || (product.type === "DEFAULT" && !product.inventory.hasStock) ? "disabled" : "" %> class="inline-flex items-center gap-2 justify-center whitespace-nowrap rounded-md font-semibold transition-[background-color,color,transform,border-color] duration-150 ease-out-quad focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-white/10 hover:border-transparent hover:bg-white/10 hover:text-secondary-foreground h-10 px-5 text-[0.9rem] active:scale-95 w-full">
+              <i data-lucide="package-plus" class="size-5"></i>
+              Adicionar ao carrinho
+            </button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-xl font-semibold mb-2">Descrição</h4>
+        <div class="rounded-xl border bg-card text-card-foreground shadow p-4">
+          <div class="prose prose-sm md:prose-base lg:prose-lg"><%- product.info.description %></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid auto-rows-max gap-3 md:max-w-sm w-full">
+      <div class="rounded-xl border bg-card text-card-foreground shadow">
+        <div class="flex flex-col space-y-1.5 p-6">
+          <div class="flex items-center gap-3">
+            <i data-lucide="shield" class="text-primary"></i>
+            <h3 class="font-semibold leading-none tracking-tight">Compra Segura</h3>
+          </div>
+          <p class="text-sm text-muted-foreground">Sua compra é protegida por criptografia SSL e garantida com criptografia.</p>
+        </div>
+      </div>
+     
+      <div class="rounded-xl border bg-card text-card-foreground shadow">
+        <div class="flex flex-col space-y-1.5 border-b p-5">
+          <h3 class="font-semibold leading-none tracking-tight">Métodos de pagamentos</h3>
+          <p class="text-sm text-muted-foreground">Á vista</p>
+        </div>
+        <div class="flex flex-wrap gap-3 p-5">
+          <% store.gateways.forEach(gateway => { %>
+          <div class="size-10 border rounded-sm flex items-center justify-center">
+            <img src="<%= images.paymentMethods[gateway.name].src %>" alt="<%= images.paymentMethods[gateway.name].alt %>" class="rounded-md size-7" />
+          </div>
+          <% }) %>
+        </div>
+      </div>
+      <div class="rounded-xl border bg-card text-card-foreground shadow">
+        <div class="flex flex-col space-y-1.5 border-b p-5">
+          <h3 class="font-semibold leading-none tracking-tight">Avaliações do Produto</h3>
+        </div>
+        <div class="flex flex-wrap gap-3 p-5">
+          <div class="flex items-center gap-4">
+            <div class="text-center">
+              <div class="text-3xl font-bold"><%= product.averageRating %></div>
+              <div class="text-sm text-muted-foreground">de 5</div>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center gap-1 mb-2">
+                <% for( let i = 0; i < 5; i++ ) { %>
+                <i data-lucide="star" class="size-5 text-yellow-500 <%= i < product.averageRating && "fill-yellow-500" %>"></i>
+                <% } %>
+              </div>
+              <div class="text-sm text-muted-foreground">
+                Baseado em <%= product.feedbackQuantity %> avaliações
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

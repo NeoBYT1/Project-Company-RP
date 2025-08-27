@@ -1,0 +1,104 @@
+<% layout('@layouts/layout.html', { page_title: "Carrinho" , scripts: ["/scripts/checkout.js"] }) %>
+
+<section id="checkout">
+  <div class="container py-5">
+    <div class="mb-4">
+      <h1 class="text-xl md:text-2xl font-semibold mb-1">Carrinho</h1>
+      <nav aria-label="breadcrumb">
+        <ol class="flex flex-wrap items-center gap-1.5 break-words text-sm text-muted-foreground sm:gap-2.5">
+          <li class="inline-flex items-center gap-1.5">
+            <a class="transition-colors hover:text-foreground" href="/">Início</a>
+          </li>
+          <li role="presentation" aria-hidden="true">/</li>
+          <li class="inline-flex items-center gap-1.5">
+            <a class="transition-colors hover:text-foreground" href="#">Carrinho</a>
+          </li>
+        </ol>
+      </nav>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-8">
+      <div class="space-y-4 h-fit">
+        <div class="rounded-xl border bg-card text-card-foreground shadow h-fit">
+          <div class="border-b p-4">
+            <h4 class="text-lg font-semibold">Formas de pagamentos</h4>
+          </div>
+          <div class="p-4 space-y-4">
+            <% store.gateways.forEach(gateway=> { %>
+            <div data-state="" data-payment-method="<%= gateway.name %>" class="border flex items-center p-2 rounded-lg space-x-3 cursor-pointer ring-primary ring-offset-2 ring-offset-background transition-shadow data-[state=active]:ring-2">
+              <div class="flex items-center space-x-3">
+                <div class="size-10 border rounded-sm flex items-center justify-center">
+                  <img src="<%= images.paymentMethods[gateway.name].src %>" alt="<%= images.paymentMethods[gateway.name].alt %>" class="rounded-md size-7" />
+                </div>
+                <div>
+                  <div class="flex gap-1 mb-1">
+                    <div class="text-sm font-medium">
+                      <%= images.paymentMethods[gateway.name].alt %>
+                    </div>
+                    <% if (gateway.name==="PIX" ) { %>
+                    <div class="inline-flex items-center py-0.5 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 bg-emerald-500/10 text-emerald-500 gap-1 px-1.5 rounded-full border border-emerald-500/30 text-[0.65rem]">
+                      <i data-lucide="zap" class="size-3.5"></i>
+                      Mais rápido
+                    </div>
+                    <% } %>
+                  </div>
+                  <p class="text-xs text-muted-foreground">Aprovação imediata</p>
+                </div>
+              </div>
+            </div>
+            <% }) %>
+          </div>
+        </div>
+        <div class="rounded-xl border bg-card text-card-foreground shadow h-fit">
+          <div class="border-b p-4">
+            <h4 class="font-semibold text-lg">Informações Pessoais</h4>
+          </div>
+          <div class="p-4 space-y-4" id="personal-info">
+            <p class="text-sm text-muted-foreground"><b class="text-yellow-500">Importante:</b>
+              Selecione um método de pagamento para preencher as
+              informações nescessárias.</p>
+          </div>
+        </div>
+        <div class="bg-primary/10 border-2 border-primary rounded-xl p-4 flex gap-3">
+          <i data-lucide="info" class="size-5 text-primary mt-0.5 flex-shrink-0"></i>
+          <p class="text-sm text-primary">
+            Ao realizar uma compra, você concorda com todos os
+            <a href="/terms" target="_blank" class="font-medium underline underline-offset-2">
+              termos de uso
+            </a> do site.
+          </p>
+        </div>
+        <button class="group inline-flex items-center gap-3 justify-center whitespace-nowrap rounded-xl font-semibold transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gradient-to-r from-primary to-primary/90 text-primary-foreground hover:from-primary/90 hover:to-primary/80 shadow-lg hover:shadow-xl h-14 px-8 text-lg w-full active:scale-[0.98]" type="submit" id="pay-button">
+          <i data-lucide="lock" class="size-5 group-hover:scale-110 transition-transform"></i>
+          Pagar <span>
+            <%= formatPrice(0) %>
+          </span>
+        </button>
+      </div>
+      <div class="rounded-xl border bg-card text-card-foreground shadow h-fit">
+        <div class="border-b p-4">
+          <h4 class="font-semibold text-lg">Resumo do pedido</h4>
+        </div>
+        <div class="p-4 space-y-4">
+          <div class="space-y-4" id="products-list"></div>
+          <div data-orientation="horizontal" role="none" class="shrink-0 bg-border h-[1px] w-full">
+          </div>
+          <div id="coupon">
+            <div class="flex gap-3 h-11">
+              <input class="flex w-full rounded-md border-2 border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-primary disabled:cursor-not-allowed disabled:opacity-50 h-full" placeholder="Digite seu cupom de desconto" />
+              <button class="inline-flex items-center gap-2 justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow hover:bg-primary/90 px-5 h-full shadow-lg shadow-primary/30" type="button">
+                <i data-lucide="ticket" class="size-5"></i>
+                Aplicar
+              </button>
+            </div>
+            <span class="text-red-500 text-sm"></span>
+          </div>
+          <div class="bg-border h-[1px] w-full"></div>
+          <ul class="space-y-2 border p-3 rounded-sm bg-white/[3%]" id="pricing"></ul>
+          <div class="flex items-center gap-2 bg-emerald-500/10 border-2 font-medium text-[1.05rem] border-emerald-500 text-emerald-500 flex items-center justify-center rounded-sm py-2.5 px-3">
+            <i data-lucide="shield-check" class="size-5"></i> Pagamento 100% Seguro
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

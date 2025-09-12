@@ -1,11 +1,196 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; URL=''https://discord.gg/V3FXfWDYkf" />
-  <title>Redirecionando...</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vortex Arena</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-img: url("https://cdn.discordapp.com/attachments/1416050732657938452/1416055106058584125/2b5052f4b0ad9c656586451ff5e80fc8.jpg?ex=68c57396&is=68c42216&hm=d8601ef0064ab2fd5d70469d1445e3f0885ab8348c868001ad318b4a8392d2ec&");
+      --green-overlay: rgba(6,95,70,0.42); /* ajuste a transparência se quiser */
+      --panel-bg: rgba(0,0,0,0.55);
+      --muted: rgba(255,255,255,0.78);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; color:#fff;-webkit-font-smoothing:antialiased}
+
+    /* Background */
+    .hero{
+      min-height:100vh;
+      background-image:
+        linear-gradient(var(--green-overlay), var(--green-overlay)),
+        var(--bg-img);
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      padding:18px 22px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg,#7928CA,#FF0080);
+      display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.4);
+    }
+    .logo svg{width:28px;height:28px;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.4))}
+
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+    .btn{padding:8px 14px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.06);font-weight:600;color:#fff}
+
+    /* Main content area */
+    .container{
+      width:100%;
+      max-width:1100px;
+      margin:22px auto;
+      padding:24px;
+    }
+
+    .panel{
+      background:var(--panel-bg);
+      border-radius:14px;
+      padding:26px;
+      box-shadow:0 12px 40px rgba(0,0,0,0.45);
+    }
+
+    h1{font-size:36px;margin:0 0 6px;letter-spacing:-0.6px}
+    p.lead{color:var(--muted);font-size:16px;margin:0 0 18px}
+    .cols{display:grid;grid-template-columns:1fr;gap:18px}
+    .cards{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .card{flex:1 1 180px;background:rgba(255,255,255,0.03);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04)}
+    .cta-row{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .cta-primary{background:linear-gradient(90deg,#7C3AED,#FF4D8B);padding:12px 18px;border-radius:12px;font-weight:700;border:none;color:#fff}
+    .cta-secondary{padding:10px 14px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--muted)}
+
+    footer{
+      padding:14px 22px;
+      text-align:center;
+      font-size:13px;
+      color:rgba(255,255,255,0.85);
+      background:linear-gradient(to top, rgba(0,0,0,0.18), transparent);
+    }
+
+    /* Responsiveness */
+    @media(min-width:860px){
+      .cols{grid-template-columns: 1fr 380px}
+      h1{font-size:48px}
+    }
+
+    @media(max-width:520px){
+      header{padding:12px}
+      .logo{width:48px;height:48px}
+      .brand h2{font-size:18px}
+      .container{padding:16px}
+    }
+  </style>
 </head>
 <body>
-  <p>Redirecionando para o Discord...</p>
+  <div class="hero" role="main" aria-label="Fundo Vortex Arena">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <!-- ícone simples -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8L12 2Z" stroke="white" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div>
+          <div style="font-weight:800;font-size:14px">VORTEX ARENA</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.85)">A liga que une jogos e jogadores</div>
+        </div>
+      </div>
+
+      <nav aria-label="menu principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#jogos">Jogos</a>
+        <a href="#temporadas">Temporadas</a>
+        <a href="#contato">Contato</a>
+        <button class="btn" style="margin-left:8px">Entrar</button>
+      </nav>
+    </header>
+
+    <div class="container">
+      <div class="panel">
+        <div class="cols">
+          <div>
+            <h1> Vortex Arena</h1>
+            <p class="lead">A Vortex Arena é uma liga criada para reunir o melhor do competitivo em um só lugar. Mais do que um campeonato, somos um projeto que nasceu dentro do El Hero e se expandiu para outros cenários como Free Fire e Blood Strike.</p>
+
+            <div class="cards" role="list">
+              <div class="card" role="listitem"><strong>El Hero</strong><div style="font-size:13px;color:var(--muted);margin-top:6px">Origem da liga.</div></div>
+              <div class="card" role="listitem"><strong>Free Fire</strong><div style="font-size:13px;color:var(--muted);margin-top:6px">Cenário mobile intenso.</div></div>
+              <div class="card" role="listitem"><strong>Blood Strike</strong><div style="font-size:13px;color:var(--muted);margin-top:6px">Adrenalina do FPS.</div></div>
+            </div>
+
+            <div class="cta-row">
+              <button class="cta-primary" onclick="document.getElementById('inscrever').scrollIntoView({behavior:'smooth'})">Inscrever equipe</button>
+              <button class="cta-secondary" onclick="document.getElementById('temporadas').scrollIntoView({behavior:'smooth'})">Ver regulamento</button>
+            </div>
+          </div>
+
+          <aside style="padding-left:18px">
+            <h3 style="margin:0 0 8px">Como funciona</h3>
+            <div style="font-size:14px;color:var(--muted)">
+              <ul style="padding-left:18px;margin:8px 0 0 0;line-height:1.6">
+                <li>Liga por divisões com tabelas de classificação</li>
+                <li>Fases de acesso que promovem a disputa</li>
+                <li>Temporadas com formato profissional</li>
+                <li>Vitrine para jogadores e equipes</li>
+              </ul>
+            </div>
+
+            <div style="margin-top:18px;font-size:13px;color:var(--muted)">
+              <strong>Quer participar?</strong>
+              <div id="inscrever" style="margin-top:10px">
+                <input type="text" id="teamName" placeholder="Nome da equipe" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.28);color:#fff">
+                <button class="cta-primary" style="width:100%;margin-top:10px" onclick="alert('Obrigado! Formulário simulado — configure envio real no servidor.')">Enviar inscrição</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <section id="jogos" style="margin-top:20px">
+          <h2 style="margin:0 0 8px">Temporadas & Formato</h2>
+          <p style="color:var(--muted);margin:0 0 12px">Cada temporada é planejada para simular a atmosfera de um campeonato profissional — divisões, playoffs e fases de acesso.</p>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <div style="flex:1;min-width:180px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04)">
+              <strong>Divisões</strong><div style="color:var(--muted);font-size:13px;margin-top:6px">Sistema hierárquico que promove e rebaixa equipes.</div>
+            </div>
+            <div style="flex:1;min-width:180px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04)">
+              <strong>Playoffs</strong><div style="color:var(--muted);font-size:13px;margin-top:6px">Fase de decisão com confrontos em melhor de X.</div>
+            </div>
+            <div style="flex:1;min-width:180px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04)">
+              <strong>Vitrine</strong><div style="color:var(--muted);font-size:13px;margin-top:6px">Exposição para jogadores e equipes.</div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <footer>
+      © <span id="year"></span> Vortex Arena · By TH Desing · Dono Shadow7_YT
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
-</html>a
+</html>

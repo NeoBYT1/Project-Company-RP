@@ -1,202 +1,265 @@
-<!doctype html>
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Gamepad2, Trophy, Shield, Coins, AlertTriangle } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
 
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Fury Aposta — Organização de Apostas Free Fire</title>
-  <meta name="description" content="Fury Aposta — Comunidade Discord de apostas Free Fire. Regras, equipe e convite para nosso servidor." />
-  <style>
-    :root{
-      --bg:#0a0a0a;
-      --card:#1a1a1a;
-      --accent:#ffcc00;
-      --muted:#cfcfcf;
-      --glass:rgba(255,255,255,0.05);
-    }
-    [data-theme='light']{
-      --bg:#fffbea;
-      --card:#ffffff;
-      --accent:#ffb800;
-      --muted:#444444;
-      --glass:rgba(0,0,0,0.05);
-    }
-    *{box-sizing:border-box}html,body{height:100%}
-    body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#f5f5f5;background:linear-gradient(180deg,#000 0%, var(--bg) 100%);-webkit-font-smoothing:antialiased}
-    .container{max-width:1100px;margin:0 auto;padding:28px}
-    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{display:flex;align-items:center;gap:12px}
-    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#111);display:flex;align-items:center;justify-content:center;font-weight:800;color:black;font-size:18px;box-shadow:0 6px 20px rgba(0,0,0,0.6)}
-    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
-    .cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:black;padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:700;box-shadow:0 8px 30px rgba(255,204,0,0.25)}.hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;padding:48px 0}
-.hero h1{font-size:38px;margin:0 0 12px 0;color:var(--accent)}
-.hero p{color:var(--muted);margin:0 0 18px}
-.buttons{display:flex;gap:12px}
-.card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+const Index = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
 
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast.success("Mensagem enviada! Entraremos em contato em breve.");
+    setFormData({ name: "", email: "", message: "" });
+  };
 
-section{margin-top:28px}
-h2{margin:0 0 12px 0;color:var(--accent)}
-.rules{display:flex;flex-direction:column;gap:8px}
-.rule{background:linear-gradient(180deg,rgba(255,204,0,0.05),transparent);padding:12px;border-radius:10px}
-.discord-embed{display:flex;align-items:center;gap:12px}
-.discord-embed img{width:72px;height:72px;border-radius:10px;object-fit:cover}
-footer{margin-top:44px;color:var(--muted);text-align:center;padding:24px 0}
-
-/* Load screen */
-#preloader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0.95),rgba(0,0,0,0.9));z-index:9999;backdrop-filter:blur(4px)}
-#preloader .wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
-#preloader a{display:block;text-decoration:none}
-#preloader img{width:280px;height:160px;object-fit:cover;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,0.8);transform-origin:center;transition:transform .45s ease}
-#preloader img:hover{transform:scale(1.02) rotate(-1deg)}
-@keyframes pulseScale{0%{transform:scale(0.98)}50%{transform:scale(1.03)}100%{transform:scale(0.98)}}
-#preloader img.pulse{animation:pulseScale 2.6s ease-in-out infinite}
-#preloader .loading-text{color:var(--accent);font-weight:700;letter-spacing:1px}
-
-@media (max-width:880px){.hero{grid-template-columns:1fr;}.logo{width:48px;height:48px}}
-
-.btn{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
-.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.1);color:var(--muted)}
-.btn-discord{background:#ffcc00;color:black}
-.toggle{background:var(--glass);padding:8px;border-radius:10px;cursor:pointer;color:var(--accent)}
-
-details{background:var(--glass);padding:12px;border-radius:10px}
-details summary{cursor:pointer;font-weight:700}
-
-  </style>
-</head>
-<body>
-  <div id="preloader" role="dialog" aria-label="Carregando Fury Aposta">
-    <div class="wrap">
-      <a id="preloader-link" href="https://cdn.discordapp.com/attachments/1423038075235471443/1423304608461094954/IMG-20251002-WA0006.jpg?ex=68dfd336&is=68de81b6&hm=058f8d7bbb23ac09c2d0d44a4dccb1d9da880cc848f2c3d7c7f261e5101bd88a&" target="_blank" rel="noopener noreferrer">
-        <img id="preloader-img" class="pulse" src="https://via.placeholder.com/600x340.png?text=Fury+Aposta+%F0%9F%92%A5" alt="Fury Aposta — Clique para entrar no Discord" />
-      </a>
-      <div class="loading-text">CARREGANDO — CLIQUE NA IMAGEM PARA ENTRAR NO DISCORD</div>
-    </div>
-  </div>  <div class="container" id="page" aria-hidden="true">
-    <header>
-      <div class="brand">
-        <div class="logo">F A</div>
-        <div>
-          <div style="font-weight:800;color:var(--accent)">Fury Aposta</div>
-          <div style="font-size:12px;color:var(--muted)">A melhor organização de apostas Free Fire</div>
-        </div>
-      </div>
-      <nav>
-        <a href="#home">Início</a>
-        <a href="#regras">Regras</a>
-        <a href="#sobre">Sobre</a>
-        <a class="cta" id="discord-btn" href="https://discord.gg/ujS2g6rfqK" target="_blank" rel="noopener noreferrer">Entrar no Discord</a>
-        <button class="toggle" id="theme-toggle" aria-pressed="false">Tema</button>
-      </nav>
-    </header><main>
-  <section id="home" class="hero">
-    <div>
-      <h1>Fury Aposta — Onde a emoção encontra a estratégia</h1>
-      <p>Comunidade de apostas de Free Fire: torneios, apostas comunitárias, e uma equipe ativa no Discord. Transparência e respeito acima de tudo.</p>
-      <div class="buttons">
-        <a class="btn btn-discord" href="https://discord.gg/SEU_INVITE_AQUI" target="_blank" rel="noopener noreferrer">Entrar no Discord</a>
-        <a class="btn btn-ghost" href="#regras">Ver Regras</a>
-      </div>
-
-      <section class="card" style="margin-top:18px">
-        <h3 style="margin:0 0 10px 0;color:var(--accent)">Últimas partidas</h3>
-        <div class="grid">
-          <div style="padding:12px;background:linear-gradient(180deg,rgba(255,204,0,0.05),transparent);border-radius:8px">Apostas abertas: 3</div>
-          <div style="padding:12px;background:linear-gradient(180deg,rgba(255,204,0,0.05),transparent);border-radius:8px">Próximo evento: Torneio Monthly</div>
-          <div style="padding:12px;background:linear-gradient(180deg,rgba(255,204,0,0.05),transparent);border-radius:8px">Canal de disputes ativo</div>
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden border-b border-border">
+        <div className="absolute inset-0 grid-pattern opacity-50" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/50 to-background" />
+        
+        <div className="container relative mx-auto px-4 py-20 md:py-32">
+          <div className="mx-auto max-w-4xl text-center">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary bg-primary/10 px-4 py-2">
+              <Gamepad2 className="h-5 w-5 text-primary" />
+              <span className="text-sm font-medium text-primary">Free Fire X1 Apostas</span>
+            </div>
+            
+            <h1 className="fury-text mb-6 text-5xl font-bold md:text-7xl animate-fade-in">
+              FURY APOSTA
+            </h1>
+            
+            <p className="mb-8 text-xl text-muted-foreground md:text-2xl animate-slide-up">
+              Jogue X1 no Free Fire, ganhe dinheiro real. A melhor plataforma de apostas competitivas.
+            </p>
+            
+            <div className="flex flex-col gap-4 sm:flex-row sm:justify-center animate-scale-in">
+              <Button size="lg" className="glow-effect text-lg">
+                Começar Agora
+              </Button>
+              <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary/10">
+                Como Funciona
+              </Button>
+            </div>
+            
+            <div className="mt-12 flex items-center justify-center gap-2 text-sm text-destructive">
+              <AlertTriangle className="h-4 w-4" />
+              <span>+18 anos | Jogue com responsabilidade</span>
+            </div>
+          </div>
         </div>
       </section>
-    </div>
 
-    <aside class="card">
-      <h3 style="margin-top:0;color:var(--accent)">Convite Rápido</h3>
-      <div class="discord-embed">
-        <img src="https://via.placeholder.com/160x160.png?text=Fury" alt="Fury Aposta" />
-        <div>
-          <div style="font-weight:800;color:var(--accent)">Fury Aposta</div>
-          <div style="font-size:13px;color:var(--muted)">Comunidade ativa 24/7</div>
-          <div style="margin-top:10px"><a class="btn btn-discord" href="https://discord.gg/SEU_INVITE_AQUI" target="_blank" rel="noopener noreferrer">Entrar no Discord</a></div>
+      {/* Como Funciona */}
+      <section className="container mx-auto px-4 py-20">
+        <div className="mx-auto max-w-4xl text-center mb-12">
+          <h2 className="mb-4 text-4xl font-bold text-foreground">Como Funciona</h2>
+          <p className="text-muted-foreground">Sistema simples e transparente de apostas X1</p>
         </div>
-      </div>
-    </aside>
-  </section>
 
-  <section id="regras">
-    <h2>Regras da Fury Aposta</h2>
-    <p style="color:var(--muted)">As regras abaixo são a base da nossa comunidade. Quebre-as e você será sancionado.</p>
-    <div class="rules">
-      <div class="rule"><strong>1 — Respeito:</strong> Proibido qualquer tipo de assédio, ódio ou discriminação. Mantenha o respeito entre membros.</div>
-      <div class="rule"><strong>2 — Honestidade nas apostas:</strong> Não é permitido manipular resultados, fraudar pagamentos ou conluio para vantagem injusta.</div>
-      <div class="rule"><strong>3 — Proibido conteúdo ilegal:</strong> Troca de contas, venda/compra fora das regras do servidor e qualquer atividade ilegal serão banidas.</div>
-      <div class="rule"><strong>4 — Solicitações de chargeback:</strong> Reclamações financeiras devem passar pelo canal de suporte e evidências claras.</div>
-      <details>
-        <summary>Ver regras completas & políticas</summary>
-        <div style="margin-top:10px;color:var(--muted)">Regras detalhadas, punições e etapas de apelação ficam no canal <code>#regras</code> do nosso Discord. Siga sempre o formato de denúncia: prints + horário + IDs.</div>
-      </details>
+        <div className="grid gap-6 md:grid-cols-3 max-w-5xl mx-auto">
+          <Card className="border-glow bg-card/50 backdrop-blur">
+            <CardHeader>
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
+                <Coins className="h-6 w-6 text-primary" />
+              </div>
+              <CardTitle>1. Faça sua Aposta</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <CardDescription>
+                Aposte a partir de R$ 1,00. Valores maiores trazem prêmios maiores.
+              </CardDescription>
+            </CardContent>
+          </Card>
+
+          <Card className="border-glow bg-card/50 backdrop-blur">
+            <CardHeader>
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
+                <Gamepad2 className="h-6 w-6 text-primary" />
+              </div>
+              <CardTitle>2. Jogue X1</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <CardDescription>
+                Entre em um duelo X1 no Free Fire contra outro jogador que apostou o mesmo valor.
+              </CardDescription>
+            </CardContent>
+          </Card>
+
+          <Card className="border-glow bg-card/50 backdrop-blur">
+            <CardHeader>
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
+                <Trophy className="h-6 w-6 text-primary" />
+              </div>
+              <CardTitle>3. Ganhe Dinheiro</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <CardDescription>
+                Venceu? Receba o prêmio menos a taxa administrativa do site.
+              </CardDescription>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Recursos */}
+      <section className="border-y border-border bg-secondary/30 py-20">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto max-w-4xl text-center mb-12">
+            <h2 className="mb-4 text-4xl font-bold text-foreground">Por Que Escolher Fury Aposta?</h2>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto">
+            <Card className="bg-card/50 backdrop-blur text-center">
+              <CardHeader>
+                <Shield className="mx-auto h-8 w-8 text-primary mb-2" />
+                <CardTitle className="text-lg">Seguro</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Sistema protegido e transações seguras
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-card/50 backdrop-blur text-center">
+              <CardHeader>
+                <Trophy className="mx-auto h-8 w-8 text-primary mb-2" />
+                <CardTitle className="text-lg">Competitivo</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Enfrente os melhores jogadores
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-card/50 backdrop-blur text-center">
+              <CardHeader>
+                <Coins className="mx-auto h-8 w-8 text-primary mb-2" />
+                <CardTitle className="text-lg">Prêmios Reais</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Ganhe dinheiro de verdade
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-card/50 backdrop-blur text-center">
+              <CardHeader>
+                <Gamepad2 className="mx-auto h-8 w-8 text-primary mb-2" />
+                <CardTitle className="text-lg">Fácil de Usar</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Interface simples e intuitiva
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Jogo Responsável */}
+      <section className="container mx-auto px-4 py-20">
+        <div className="mx-auto max-w-3xl">
+          <Card className="border-destructive/50 bg-destructive/5">
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <AlertTriangle className="h-6 w-6 text-destructive" />
+                <CardTitle className="text-2xl">Jogo Responsável</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4 text-muted-foreground">
+              <p>
+                <strong className="text-foreground">Somente maiores de 18 anos.</strong> A Fury Aposta leva o jogo responsável a sério.
+              </p>
+              <ul className="list-disc list-inside space-y-2">
+                <li>Aposte apenas o que você pode perder</li>
+                <li>Estabeleça limites de tempo e dinheiro</li>
+                <li>Não jogue sob influência de álcool ou drogas</li>
+                <li>Procure ajuda se sentir que está perdendo o controle</li>
+              </ul>
+              <p className="text-sm">
+                Se você ou alguém que conhece tem problemas com jogos, procure ajuda profissional.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Contato */}
+      <section className="border-t border-border bg-secondary/30 py-20">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto max-w-2xl">
+            <div className="text-center mb-12">
+              <h2 className="mb-4 text-4xl font-bold text-foreground">Entre em Contato</h2>
+              <p className="text-muted-foreground">Dúvidas? Sugestões? Fale conosco!</p>
+            </div>
+
+            <Card className="border-glow bg-card/50 backdrop-blur">
+              <CardContent className="pt-6">
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div>
+                    <Input
+                      placeholder="Seu nome"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      required
+                      className="bg-background"
+                    />
+                  </div>
+                  <div>
+                    <Input
+                      type="email"
+                      placeholder="Seu email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      required
+                      className="bg-background"
+                    />
+                  </div>
+                  <div>
+                    <Textarea
+                      placeholder="Sua mensagem"
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      required
+                      className="min-h-[120px] bg-background"
+                    />
+                  </div>
+                  <Button type="submit" className="w-full glow-effect">
+                    Enviar Mensagem
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-border py-8">
+        <div className="container mx-auto px-4 text-center">
+          <p className="text-sm text-muted-foreground">
+            © 2025 Fury Aposta. Todos os direitos reservados.
+          </p>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Jogo responsável. Proibido para menores de 18 anos.
+          </p>
+        </div>
+      </footer>
     </div>
-  </section>
+  );
+};
 
-  <section id="sobre">
-    <h2>Sobre a Fury Aposta</h2>
-    <p style="color:var(--muted)">Fundada por jogadores experientes de Free Fire, a Fury Aposta reúne apostadores que buscam transparência, comunidade e diversão. Nossa equipe modera 24/7 e promovemos eventos semanais.</p>
-
-    <div class="grid">
-      <div class="card">
-        <h3 style="margin-top:0;color:var(--accent)">Missão</h3>
-        <p style="color:var(--muted)">Criar um ambiente seguro para apostas amigáveis, com regras claras e suporte para disputas.</p>
-      </div>
-      <div class="card">
-        <h3 style="margin-top:0;color:var(--accent)">Visão</h3>
-        <p style="color:var(--muted)">Ser referência no Brasil em comunidades de apostas responsáveis para jogos mobile.</p>
-      </div>
-      <div class="card">
-        <h3 style="margin-top:0;color:var(--accent)">Como participar</h3>
-        <p style="color:var(--muted)">Clique no botão <strong>Entrar no Discord</strong>, leia as regras e passe pelo canal de verificação.</p>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div>© <span id="year"></span> Fury Aposta — Feito com ⚫💛 para a comunidade Free Fire</div>
-</footer>
-
-  </div>  <script>
-    const toggle = document.getElementById('theme-toggle');
-    const html = document.documentElement;
-    const saved = localStorage.getItem('fury:theme');
-    if(saved) html.setAttribute('data-theme', saved);
-    toggle.addEventListener('click', ()=>{
-      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('fury:theme', next);
-      toggle.setAttribute('aria-pressed', next === 'dark' ? 'false' : 'true');
-    });
-
-    window.addEventListener('load', ()=>{
-      const pre = document.getElementById('preloader');
-      const page = document.getElementById('page');
-      setTimeout(()=>{
-        pre.style.transition = 'opacity .6s ease, visibility .6s ease';
-        pre.style.opacity = 0;
-        pre.style.visibility = 'hidden';
-        page.removeAttribute('aria-hidden');
-      }, 600);
-    });
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    document.getElementById('preloader-link').addEventListener('keydown', (e)=>{
-      if(e.key === 'Enter') window.open(e.target.href, '_blank');
-    });
-
-    document.getElementById('preloader-img').addEventListener('click', ()=>{
-      const pre = document.getElementById('preloader');
-      pre.style.opacity = 0; pre.style.visibility = 'hidden';
-      document.getElementById('page').removeAttribute('aria-hidden');
-    });
-  </script></body>
-</html>
+export default Index;
